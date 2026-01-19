@@ -107,32 +107,78 @@ To set up our DNS we need to run
 Then `commit`, `save`, and DNS + Gateway is setup and you can test this with `ping google.com` or your favorite website of choosing.
 
 ### Configuring for NAT and DNS forwarding
+> This is intended to be done after you have a 2nd system on your network to test with. Something like [web01](https://github.com/LeoB1um/sec350/wiki/Lab-01-%E2%80%90-Routing-and-DMZ#web01)
 
-Since fw01 is sitting inbetween our router and network(s) need to tell it what to do with packets coming from or various networks
+Since fw01 is sitting inbetween our router and network(s) need to tell it what to do with packets coming from our various networks.
 
 #### NAT
-
+To set up NAT you need to run the following commands
 
 ```bash
+# Adds a description to a rule 
 set nat source rule <rule-number> description "<description>"
-set nat source rule <rule-number> outbound-interface name <wan-interface>
-set nat source rule <rule-number> source address <source-network>
-set nat source rule <rule-number> translation address <translation-method>
+
+# Specifies the name of the interface you are configuring (Ex. eth0)
+set nat source rule <rule-number> outbound-interface name <wan interface>
+
+# specifies the source of the packets, what ip are they coming from and 
+# what subnet is it on (Ex.  10.0.1.0/29)
+set nat source rule <rule-number> source address <source network>
+
+# Sets the method of translation, check table below for different translation methods
+set nat source rule <rule-number> translation address <translation method>
 ```
 
-# continue work here (stopped at p12 of doc)
+For this setup we used `masquerade` 
+
+#### Table with methods
+
+| Method | What it does | Example after `<rule-number>` |
+|------|--------------|-------------------------------|
+| Masquerade | Uses the outbound interface’s current IP | `translation address masquerade` |
+| Static IP | Uses one fixed IP address | `translation address 203.0.113.10` |
+| IP range / pool | Uses one IP from a defined range | `translation address 203.0.113.10-203.0.113.14` |
+| Interface | Uses the interface IP (assumed static) | `translation address interface` |
+| Port translation (PAT) | Translates or controls source ports | `translation port 1024-65535` |
+
+
+#### DNS
+
+After running the commands and setting up a rule, you should notice that you can ping **with IP** but **not domain**. This is intentional. DNS hasn't been setup *yet* but this short section will allow your firewall to forward DNS requests outside of your network.
+
+
+#### Commands
+```bash
+#listens for DNS requests on the specified local address
+set service dns forwarding listen-address <address>
+
+#allows DNS requests from the specified IP range (CIDR notation)
+set service dns forwarding allow-from <ipaddress>/<mask>
+
+#forwards DNS queries to the system-configured DNS servers
+set service dns forwarding system
+```
+
+
 
 ## web01
 > Webserver (Rocky Linux 9.5 "Blue Onyx") <br>
 > In DMZ
 
+#### initial config
 For info on the commands used in this section you can find them [here](https://github.com/LeoB1um/SYS-255/wiki/Lab-3#Commands) as well as some other commonly used Linux commands
 
 For this section we need to:
 - Create a user (`useradd` and `passwd`)
 - Add new user to the sudo group *wheel* (`usermod`) 
 - Change champusers password (`passwd`) 
-- Configure the IP, DNS, and Gateway with `nmtui`
+- Configure the IP, DNS, Gateway, and hostname with `nmtui`
+
+## log01
+> System for logging
+> Temporarily on DMZ
+
+This system follows the same [[#initial config]] as web01
 
 
 
