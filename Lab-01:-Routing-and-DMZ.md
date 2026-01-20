@@ -178,10 +178,43 @@ For this section we need to:
 
 #### httpd
 
-Since this system is a webserver we need something to host a webpage. For this we are using apache.
+Since this system is a webserver we need something to host a webpage. For this we are using Apache.
 
-[Here is how](https://github.com/LeoB1um/SYS-255/wiki/Lab-3#Commands) to install apache on Rocky.
+[Here is how](https://github.com/LeoB1um/SYS-255/wiki/Installing-and-Configuring-Apache-on-Rocky-Linux-8-9) to install Apache on Rocky.
 
+#### some hidden rw01 config
+While i would have liked to keep this inline with the other config for rw01 it just doesn't make sense. 
+As of right now, rw01 is the only system where we have a GUI. Therefore it allows us to test the webpage we just setup on. But to do that we need to tell rw01 where web01 is since its not on the same subnet. 
+
+
+To do this we need to do some network config. First find the connection management icon in the top right of your gui and locate the `Edit Connections` button:
+
+<div align="center">
+<img width="615" height="401" alt="image" src="https://github.com/user-attachments/assets/7d6e52c9-01d5-48ab-968b-b777725f7a85" />
+</div>
+
+Then locate the network you want to configure and **double click** on it:<br>
+>mine is netplan-ens18
+
+<div align="center">
+<img width="991" height="242" alt="image" src="https://github.com/user-attachments/assets/60196867-7c33-4b6c-8584-079e47407cd1" />
+</div>
+
+Then locate the routes button
+<div align="center">
+<img width="1002" height="770" alt="image" src="https://github.com/user-attachments/assets/fe257e13-7883-4105-bbfd-cc972c8e95f2" />
+</div>
+
+Then fill in the information with address being the network address, netmask matching your CIDR, and gateway being the default gateway for that subnet. 
+<div align="center">
+<img width="753" height="459" alt="image" src="https://github.com/user-attachments/assets/ad5fb3f5-8cca-442b-aef8-c6a19fc4004f" />
+</div>
+
+After saving and restarting your network (not sure if you have to restart the daemon, but I just disconnected and reconnected) you should be able to connect to your webpage.
+
+<div align="center">
+<img width="1930" height="1159" alt="image" src="https://github.com/user-attachments/assets/29e35ec2-fb13-4a9e-818d-e9e15885d87e" />
+</div>
 
 ## log01
 > System for logging
@@ -189,6 +222,16 @@ Since this system is a webserver we need something to host a webpage. For this w
 
 This system follows the same [initial config](Lab-01%3A-Routing-and-DMZ#initial-config) as web01
 
+<br>
+### rsyslog
+
+rsyslog is a system for logging activity on your network. 
+
+If you don't have this installed already, though it should be (default program), you can install it with `sudo dnf install rsyslog` and enable it with the same commands used to start Apache that were used earlier. (switching `httpd` for `rsyslog`)
+
+For rsyslog to be useful on our network we need port 514 open on both **TCP** and **UDP**. We can modify the command we used earlier too add ports for Apache just changing what port and protocol (i.e. 514/udp & 514/tcp respectively)
+
+Then remember to restart the firewall.
 
 
 
