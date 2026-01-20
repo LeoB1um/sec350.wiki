@@ -263,7 +263,7 @@ Moving back to **`web01`** and we can install rsyslog on web01 as well. First yo
 Then we are going to add a file in `/etc/rsyslog.d` and while the name doesn't matter too much, I'm going to call it sec350.conf
 
 In that file we are going to add one line:
-- `user.notice @172.16.50.5
+- `user.notice @172.16.50.5`
 
 >[!NOTE]
 >💡 the line in sec350.conf means:<br>
