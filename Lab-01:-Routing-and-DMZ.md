@@ -3,7 +3,7 @@ This page serves as a record of what I did and my troubleshooting steps for lab 
 > at the end of the first (and 2nd) week
 
 <div align="center">
-<img width="718.667" height="715" alt="network diagram sec350" src="https://github.com/user-attachments/assets/79bfa45e-a6bf-42db-bfd5-ef3d9c6aad3b" />
+<img width="718.667" height="715" alt="network diagram sec350" src="https://github.com/user-attachments/assets/6b7c6300-d755-469e-ad3d-200743308437" />
 </div>
 
 ## RW01
