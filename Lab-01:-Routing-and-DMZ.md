@@ -168,17 +168,28 @@ set service dns forwarding system
 #### initial config
 For info on the commands used in this section you can find them [here](https://github.com/LeoB1um/SYS-255/wiki/Lab-3#Commands) as well as some other commonly used Linux commands
 
+First ensure that your system is actually plugged into the right network. In physical, is the ethernet cable plugged in correctly on both sides (correct VLAN). If in a virtual environment, ensure that the system is on the correct subnet in your virtual environment. (I.E. ProxMox  [this](https://github.com/LeoB1um/sec350/wiki/Lab-01%3A-Routing-and-DMZ/_edit#configuring-network-adapters-in-proxmox) again.  
+
 For this section we need to:
 - Create a user (`useradd` and `passwd`)
 - Add new user to the sudo group *wheel* (`usermod`) 
 - Change champusers password (`passwd`) 
 - Configure the IP, DNS, Gateway, and hostname with `nmtui`
 
+#### httpd
+
+Since this system is a webserver we need something to host a webpage. For this we are using apache.
+
+[Here is how](https://github.com/LeoB1um/SYS-255/wiki/Lab-3#Commands) to install apache on Rocky.
+
+
 ## log01
 > System for logging
 > Temporarily on DMZ
 
-This system follows the same [[#initial config]] as web01
+This system follows the same [initial config](Lab-01%3A-Routing-and-DMZ#initial-config) as web01
+
+
 
 
 
