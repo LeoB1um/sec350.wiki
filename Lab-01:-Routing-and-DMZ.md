@@ -3,6 +3,7 @@ This page serves as a record of what I did and my troubleshooting steps for lab 
 > at the end of the first class
 
 
+
 ## RW01
 > Road Warrior (Xubuntu)
 
@@ -41,6 +42,8 @@ network:
 
   - You can also run `sudo chmod 600 <name of YAML file>` to ensure the file is only accessable to the root user<br>
     Its not *required* for the config to work, but its a security risk thats easily fixable if you're deploying.
+
+<br>
 
 ## fw01
 > Firewall (VyOS)
@@ -159,7 +162,7 @@ set service dns forwarding allow-from <ipaddress>/<mask>
 set service dns forwarding system
 ```
 
-
+<br>
 
 ## web01
 > Webserver (Rocky Linux 9.5 "Blue Onyx") <br>
@@ -213,7 +216,7 @@ Then fill in the information with address being the network address, netmask mat
 After saving and restarting your network (not sure if you have to restart the daemon, but I just disconnected and reconnected) you should be able to connect to your webpage.
 
 <div align="center">
-<img width="1930" height="1159" alt="image" src="https://github.com/user-attachments/assets/29e35ec2-fb13-4a9e-818d-e9e15885d87e" />
+<img width="965" height="579.5" alt="image" src="https://github.com/user-attachments/assets/29e35ec2-fb13-4a9e-818d-e9e15885d87e" />
 </div>
 
 ## log01
@@ -232,6 +235,49 @@ If you don't have this installed already, though it should be (default program),
 For rsyslog to be useful on our network we need port 514 open on both **TCP** and **UDP**. We can modify the command we used earlier too add ports for Apache just changing what port and protocol (i.e. 514/udp & 514/tcp respectively)
 
 Then remember to restart the firewall.
+
+<br>
+
+#### changing the config
+
+To get rsyslog to work on the network we need to edit the config file for it which can be found under `/etc/rsyslog.conf`
+
+<div align="center">
+<p>It should be these lines</p>
+<img width="492" height="178" alt="image" src="https://github.com/user-attachments/assets/d9465c78-f59c-4cee-9cc0-68282b6d8adf" />
+</div>
+
+Once configured **RESTART** rsyslog and run `ss -tulnp | grep 514` to see if your config took. If it did the result should look like this:
+
+<div align="center">
+<img width="489" height="74" alt="image" src="https://github.com/user-attachments/assets/6d1db1ab-c451-4d02-a763-e740770ae0d7" />
+</div>
+
+### Configuring rsyslog on web01
+> The order gets messed up again ;-;
+
+Moving back to **`web01`** and we can install rsyslog on web01 as well. First you can check if its installed with `systemctl status rsyslog`, if its installed it should show a result. If it doesn't then you can install it with `sudo dnf install rsyslog` 
+
+Then we are going to add a file in `/etc/rsyslog.d` and while the name doesn't matter too much, I'm going to call it sec350.conf
+
+In that file we are going to add one line:
+- `user.notice @172.16.50.5
+
+>[!NOTE]
+>💡 the line in sec350.conf means:<br>
+>user=syslog facility<br>
+>notice=syslog priority<br>
+>@=UDP, @@ means TCP, so we are only going to send UDP<br>
+>172.16.50.5=Remote Syslog Server, if your Log server ip is different, change it
+
+Now restart rsyslog on `web01`<br>
+We can test if this worked by sending a message to log01 by running:
+- `logger -t test <test message>`
+
+Now on `log01` we can see if this worked by checking the end of our log file by running 
+- `sudo tail -n5 /var/log/messages`
+
+If this was done correctly you should see your test message as the last log.
 
 
 
