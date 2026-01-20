@@ -2,8 +2,9 @@ This page serves as a record of what I did and my troubleshooting steps for lab 
 # Network Map
 > at the end of the first (and 2nd) week
 
-<img width="1078" height="1072.5" align="center" alt="network diagram sec350" src="https://github.com/user-attachments/assets/79bfa45e-a6bf-42db-bfd5-ef3d9c6aad3b" />
-
+<div align="center">
+<img width="718.667" height="715" alt="network diagram sec350" src="https://github.com/user-attachments/assets/79bfa45e-a6bf-42db-bfd5-ef3d9c6aad3b" />
+</div>
 
 ## RW01
 > Road Warrior (Xubuntu)
