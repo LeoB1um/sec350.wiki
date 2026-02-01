@@ -60,7 +60,7 @@ For this system we need to:
 - Install Chrome Remote Desktop
 
 
-# Organising logs
+# Organizing logs
 > move to log01
 Having all of our remote logs stuffed into log01's `/var/log/messages` or `/var/log/secure` is not helpful. Remote logs should be segregated and ideally stored on reliable and redundant storage in a manner that supports dealing with discrete event types. As such I'm going to go over creating a directory hierarchy to add organization.
 
@@ -94,4 +94,17 @@ Now that the new config is setup we can test it by making a test log on web01 us
 - logger -t test TimeTestFrom<system>
 - sudo cat /var/log/messages | grep TimeTestFrom<system>
 
+# Tracking login logs
+> This was done on web01
+
+If you do this wrong you can create a log loop and fill up your storage. 
+
+To track logins on web01 all you have to do is:
+1. Create a new .conf file in `/etc/rsyslog.d` on the system you are tracking logs on. 
+2. Make sure that file has these lines:
+  - `user.notice @<log server ip addr>`
+  - `authpriv.* @<log server ip addr>`
+3. save the file and reload rsyslog
+
+You can then test the config by purposly failing your login when trying to ssh into the system that you put this dropin on and then checking the logserver.
 
