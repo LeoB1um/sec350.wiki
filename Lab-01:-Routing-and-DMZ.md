@@ -230,6 +230,7 @@ After saving and restarting your network (not sure if you have to restart the da
 This system follows the same [initial config](Lab-01%3A-Routing-and-DMZ#initial-config) as web01
 
 <br>
+
 ### rsyslog
 
 rsyslog is a system for logging activity on your network. 
