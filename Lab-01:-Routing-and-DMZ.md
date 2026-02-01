@@ -134,6 +134,8 @@ set nat source rule <rule-number> source address <source network>
 set nat source rule <rule-number> translation address <translation method>
 ```
 
+You can check your current rules with `show nat source rules` outside of configure mode.
+
 For this setup we used `masquerade` 
 
 #### Table with methods
