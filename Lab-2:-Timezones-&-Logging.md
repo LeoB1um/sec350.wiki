@@ -82,11 +82,16 @@ we are going to be using the config file found [here](https://raw.githubusercont
 Ex.
 - `sudo wget https://raw.githubusercontent.com/gmcyber/sec350-share/main/03-sec350.conf`
 
+>[!WARNING]
+> When you run the wget command, you **MUST** be in the directory, `/etc/rsyslog.d`. If you download it and then move it later it won't work. Its probably got something to do with file permissions but I really have no clue. (I spent an hour and a half trying to figure it out)
+
 then save the config file to `/etc/rsyslog.d` and restart rsyslog
 
 > [!Note]
 > This configuration file (03-sec350.conf) will dynamically create and name files based upon hostname, date and > process name. Input over udp 514 is associated with the RemoteDevice ruleset, which in turn uses the dynamic > template configuration called “DynFile”.
 
-Now that the new config is setup we can test it by making a test log on web01 using logger
+Now that the new config is setup we can test it by making a test log on web01 using logger. Same commands as earlier:
+- logger -t test TimeTestFrom<system>
+- sudo cat /var/log/messages | grep TimeTestFrom<system>
 
 
