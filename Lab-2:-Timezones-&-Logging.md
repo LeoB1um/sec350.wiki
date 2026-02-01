@@ -1,4 +1,7 @@
-# Network Map
+# Network Diagram
+
+<img style="width: 100%; height: 100%; object-fit: cover; object-position: center;" alt="network diagram sec350 week 3" src="https://github.com/user-attachments/assets/9947de04-7a3e-407b-ba28-127095e15bb7" />
+
 
 # Info 
 This lab improves our logging by configuring rsyslog to include timestamps and timezone information across multiple systems. We also setup mgmt01 and a fully configures log01 into a logging server that properly receives, forwards, and organizes system and authentication logs from Linux hosts and VyOS.
@@ -107,4 +110,6 @@ To track logins on web01 all you have to do is:
 3. save the file and reload rsyslog
 
 You can then test the config by purposly failing your login when trying to ssh into the system that you put this dropin on and then checking the logserver.
+
+
 
