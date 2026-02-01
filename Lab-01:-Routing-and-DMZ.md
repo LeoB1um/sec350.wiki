@@ -6,7 +6,7 @@ This page serves as a record of what I did and my troubleshooting steps for lab 
 <img width="718.667" height="715" alt="network diagram sec350" src="https://github.com/user-attachments/assets/6b7c6300-d755-469e-ad3d-200743308437" />
 </div>
 
-## RW01
+## rw01
 > Road Warrior (Xubuntu)
 
 Simple setup for this system
