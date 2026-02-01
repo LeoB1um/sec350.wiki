@@ -1,9 +1,9 @@
 Welcome to the sec350 wiki!
 # Current Network Diagram
 
-<div align="center">
-<img width="718.667" height="715" alt="network diagram sec350" src="https://github.com/user-attachments/assets/6b7c6300-d755-469e-ad3d-200743308437" />
-</div>
+
+![Network Diagram](https://github.com/user-attachments/assets/6b7c6300-d755-469e-ad3d-200743308437)
+
 
 
 |*Useful Links*|
