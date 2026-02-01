@@ -124,7 +124,7 @@ To set up NAT you need to run the following commands
 set nat source rule <rule-number> description "<description>"
 
 # Specifies the name of the interface you are configuring (Ex. eth0)
-set nat source rule <rule-number> outbound-interface name <wan interface>
+set nat source rule <rule-number> outbound-interface name <interface>
 
 # specifies the source of the packets, what ip are they coming from and 
 # what subnet is it on (Ex.  10.0.1.0/29)
