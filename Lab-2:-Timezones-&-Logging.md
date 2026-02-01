@@ -112,4 +112,6 @@ To track logins on web01 all you have to do is:
 You can then test the config by purposly failing your login when trying to ssh into the system that you put this dropin on and then checking the logserver.
 
 
+# Logging on fw01
+> also goes over how to change passwords on VyOS
 
