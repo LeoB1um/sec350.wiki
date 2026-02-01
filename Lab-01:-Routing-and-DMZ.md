@@ -68,7 +68,7 @@ Once you have your network adapter setup you can configure it by `Double Clickin
 >[!NOTE]
 >Once everything is setup you may need to restart the system
 
-## Config on system
+## Config on fw01
 
 Now that the network adapters are setup you can begin to configure them on the machine
 
