@@ -107,7 +107,7 @@ In configure mode we need to run
 To set up our default gateway
 
 To set up our DNS we need to run
-- `set system name-server <DNS IP>
+- `set system name-server <DNS IP>`
 
 Then `commit`, `save`, and DNS + Gateway is setup and you can test this with `ping google.com` or your favorite website of choosing.
 
