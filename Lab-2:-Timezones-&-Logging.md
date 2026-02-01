@@ -115,3 +115,8 @@ You can then test the config by purposly failing your login when trying to ssh i
 # Logging on fw01
 > also goes over how to change passwords on VyOS
 
+To setup logging on VyOS you have to adjust the config to send authentication messages to log01. To do this all you have to do is enter config and then run:
+- `set system syslog remote <log server IP> facility authpriv level info`
+
+then save and commit changes
+
