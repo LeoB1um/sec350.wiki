@@ -6,7 +6,7 @@ This page serves as a record of what I did and my troubleshooting steps for lab 
 <img width="718.667" height="715" alt="network diagram sec350" src="https://github.com/user-attachments/assets/6b7c6300-d755-469e-ad3d-200743308437" />
 </div>
 
-## rw01
+# rw01
 > Road Warrior (Xubuntu)
 
 Simple setup for this system
@@ -47,10 +47,10 @@ network:
 
 <br>
 
-## fw01
+# fw01
 > Firewall (VyOS)
 
-### Adding Network Adapters to ProxMox
+## Adding Network Adapters to ProxMox
 There is a slight factor that we have to dance around for this device. Since we are handling networking virtually, you have to configure what network ports are what instead of plugging in physical cables. But in ProxMox its not particularly hard. All you have to do is find the VM you want to configure and select it, them find the hardware section then select: <br>
 
 <div align="center">
@@ -58,7 +58,7 @@ There is a slight factor that we have to dance around for this device. Since we 
 <img width="289" height="376" alt="image" src="https://github.com/user-attachments/assets/1362e86d-b554-47bb-9e14-3b6d9f7c5f53" />
 </div>
 
-### Configuring Network Adapters in ProxMox
+## Configuring Network Adapters in ProxMox
 Once you have your network adapter setup you can configure it by `Double Clicking`
 
 <div align="center">
@@ -68,7 +68,7 @@ Once you have your network adapter setup you can configure it by `Double Clickin
 >[!NOTE]
 >Once everything is setup you may need to restart the system
 
-### Config on system
+## Config on system
 
 Now that the network adapters are setup you can begin to configure them on the machine
 
@@ -97,7 +97,7 @@ To set static IPs to an interface you need to run
 > this runs with CIDR so the '/' is necessary
 
 
-### Gateways and DNS 
+## Gateways and DNS 
 Now that ports are configured correctly (they should be) you would think that the firewall would have internet connection, but since **DNS** was never setup, it has no clue what anyone is. It also has no idea where anything is since we also never told it where to look for anything. Anyway setting up this is also pretty simple. 
 
 In configure mode we need to run 
@@ -111,12 +111,12 @@ To set up our DNS we need to run
 
 Then `commit`, `save`, and DNS + Gateway is setup and you can test this with `ping google.com` or your favorite website of choosing.
 
-### Configuring for NAT and DNS forwarding
+## Configuring for NAT and DNS forwarding
 > This is intended to be done after you have a 2nd system on your network to test with. Something like [web01](https://github.com/LeoB1um/sec350/wiki/Lab-01-%E2%80%90-Routing-and-DMZ#web01)
 
 Since fw01 is sitting inbetween our router and network(s) need to tell it what to do with packets coming from our various networks.
 
-#### NAT
+### NAT
 To set up NAT you need to run the following commands
 
 ```bash
@@ -138,7 +138,7 @@ You can check your current rules with `show nat source rules` outside of configu
 
 For this setup we used `masquerade` 
 
-#### Table with methods
+### Table with methods
 
 | Method | What it does | Example after `<rule-number>` |
 |------|--------------|-------------------------------|
@@ -149,12 +149,12 @@ For this setup we used `masquerade`
 | Port translation (PAT) | Translates or controls source ports | `translation port 1024-65535` |
 
 
-#### DNS
+### DNS
 
 After running the commands and setting up a rule, you should notice that you can ping **with IP** but **not domain**. This is intentional. DNS hasn't been setup *yet* but this short section will allow your firewall to forward DNS requests outside of your network.
 
 
-#### Commands
+### Commands
 ```bash
 #listens for DNS requests on the specified local address (I.E. The address that is acting as the default gateway for your vlan)
 set service dns forwarding listen-address <address>
@@ -168,11 +168,11 @@ set service dns forwarding system
 
 <br>
 
-## web01
+# web01
 > Webserver (Rocky Linux 9.5 "Blue Onyx") <br>
 > In DMZ
 
-#### initial config
+### initial config
 For info on the commands used in this section you can find them [here](https://github.com/LeoB1um/SYS-255/wiki/Lab-3#Commands) as well as some other commonly used Linux commands
 
 First ensure that your system is actually plugged into the right network. In physical, is the ethernet cable plugged in correctly on both sides (correct VLAN). If in a virtual environment, ensure that the system is on the correct subnet in your virtual environment. (I.E. ProxMox  [this](https://github.com/LeoB1um/sec350/wiki/Lab-01%3A-Routing-and-DMZ/_edit#configuring-network-adapters-in-proxmox) again.  
@@ -183,13 +183,13 @@ For this section we need to:
 - Change champusers password (`passwd`) 
 - Configure the IP, DNS, Gateway, and hostname with `nmtui`
 
-#### httpd
+### httpd
 
 Since this system is a webserver we need something to host a webpage. For this we are using Apache.
 
 [Here is how](https://github.com/LeoB1um/SYS-255/wiki/Installing-and-Configuring-Apache-on-Rocky-Linux-8-9) to install Apache on Rocky.
 
-#### some hidden rw01 config
+### some hidden rw01 config
 While i would have liked to keep this inline with the other config for rw01 it just doesn't make sense. 
 As of right now, rw01 is the only system where we have a GUI. Therefore it allows us to test the webpage we just setup on. But to do that we need to tell rw01 where web01 is since its not on the same subnet. 
 
@@ -223,7 +223,7 @@ After saving and restarting your network (not sure if you have to restart the da
 <img width="965" height="579.5" alt="image" src="https://github.com/user-attachments/assets/29e35ec2-fb13-4a9e-818d-e9e15885d87e" />
 </div>
 
-## log01
+# log01
 > System for logging
 > Temporarily on DMZ
 
@@ -231,7 +231,7 @@ This system follows the same [initial config](Lab-01%3A-Routing-and-DMZ#initial-
 
 <br>
 
-### rsyslog
+## rsyslog
 
 rsyslog is a system for logging activity on your network. 
 
@@ -243,7 +243,7 @@ Then remember to restart the firewall.
 
 <br>
 
-#### changing the config
+### changing the config
 
 To get rsyslog to work on the network we need to edit the config file for it which can be found under `/etc/rsyslog.conf`
 
@@ -258,7 +258,7 @@ Once configured **RESTART** rsyslog and run `ss -tulnp | grep 514` to see if you
 <img width="489" height="74" alt="image" src="https://github.com/user-attachments/assets/6d1db1ab-c451-4d02-a763-e740770ae0d7" />
 </div>
 
-### Configuring rsyslog on web01
+## Configuring rsyslog on web01
 > The order gets messed up again ;-;
 
 Moving back to **`web01`** and we can install rsyslog on web01 as well. First you can check if its installed with `systemctl status rsyslog`, if its installed it should show a result. If it doesn't then you can install it with `sudo dnf install rsyslog` 
