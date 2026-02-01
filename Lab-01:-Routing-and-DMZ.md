@@ -156,7 +156,7 @@ After running the commands and setting up a rule, you should notice that you can
 
 #### Commands
 ```bash
-#listens for DNS requests on the specified local address
+#listens for DNS requests on the specified local address (I.E. The address that is acting as the default gateway for your vlan)
 set service dns forwarding listen-address <address>
 
 #allows DNS requests from the specified IP range (CIDR notation)
