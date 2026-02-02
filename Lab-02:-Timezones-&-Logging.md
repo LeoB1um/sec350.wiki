@@ -169,5 +169,7 @@ Then, to finish, restart the ssh service on the system. something like
 - `sudo systemctl restart sshd`
 
 
+# Issues
+Really this lab was pretty smooth sailing and I would have done it in about 3 hours total. However, It was not. 
 
-
+The only issue I encountered is something that I cant explain. I had downloaded the github code from the gmcyber github to my home directory and then moved it to the correct directory afterward. However for SOME reason, still have no clue, it would not register the file as a config file at all. It just didn't exsist. I tried permissions changes, troubleshooting. At somepoint I figured out some kind of typo. However, I never got around to fixing the file. I decided to just try grabbing it again, same command, except this time I ran `wget` in `/etc/rsyslog.d` instead of the home dir and magically it fixed it. No clue why, just glad it worked. Probably easy to replicate too. 
