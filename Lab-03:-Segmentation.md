@@ -1,5 +1,7 @@
 # Network Diagram
 
+<img style="width: 100%; height: 100%; object-fit: cover; object-position: center;" alt="network diagram sec350 week 4"  src="https://github.com/user-attachments/assets/eddd345d-946f-4c4b-8bf0-f6bcb4cdd8b3" />
+
 # wks01 
 > windows 10 system
 
