@@ -24,14 +24,14 @@ Simple setup for this system
     **`sudo [nano/vi] /etc/netplan/<netplan filename>`**
   - Add the network config to your YAML file <br>
 something like:
-```
+```yaml
 network:
   version: 2
   renderer: NetworkManager
   ethernets:
     ens18:
       addresses:
-        - [10.0.17.13/24](http://10.0.17.13/24)
+        - 10.0.17.13/24
       routes:
         - to: default
           via: 10.0.17.2
