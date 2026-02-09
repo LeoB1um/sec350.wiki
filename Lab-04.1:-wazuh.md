@@ -10,3 +10,4 @@ To install the specific version of `wazah` this we need to run this command:
 
 - `curl -sO https://packages.wazuh.com/4.3/wazuh-install.sh && sudo bash ./wazuh-install.sh -a -i`
 
+<img width="699" height="51" alt="image" src="https://github.com/user-attachments/assets/a2ab7f4d-9152-4321-b825-4c9a9316f581" />
