@@ -1,4 +1,5 @@
 # Network Map
+No change from lab 3
 
 # Introduction
 In the last lab `log01` got depreciated, but we still need logging. So in exchange I did initial setup on a ubuntu server named `wazuh01` which, as its name hints at, is going to be running wazah. 
