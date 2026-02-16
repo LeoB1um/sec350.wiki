@@ -227,8 +227,8 @@ set firewall ipv4 name LAN_to_MGMT rule 11 destination address 172.16.200.10
 
 # Allow established/related traffic back
 set firewall ipv4 name LAN_to_MGMT rule 100 action accept
-set firewall ipv4 name LAN_to_MGMT rule 100 state established enable
-set firewall ipv4 name LAN_to_MGMT rule 100 state related enable
+set firewall ipv4 name LAN_to_MGMT rule 100 state established 
+set firewall ipv4 name LAN_to_MGMT rule 100 state related 
 ```
 <br>
 
@@ -246,7 +246,7 @@ set firewall ipv4 name MGMT_to_LAN rule 10 destination group network MGMT_destin
 
 # allowing return connections
 set firewall ipv4 name MGMT_to_LAN rule 100 action accept
-set firewall ipv4 name MGMT_to_LAN rule 100 state established enable
-set firewall ipv4 name MGMT_to_LAN rule 100 state related enable
+set firewall ipv4 name MGMT_to_LAN rule 100 state established 
+set firewall ipv4 name MGMT_to_LAN rule 100 state related 
 ```
 
