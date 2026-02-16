@@ -207,6 +207,7 @@ save
 ```
 
 <br>
+
 >[!NOTE]
 > The `action accept`, `state established`, `state related` rules are generally set to firewall `rule 1` since that is best practice. Firewalls may read rules hierarchically, lowest number first. I set them to rule 100 but that shouldn't cause an issue for this lab specifically. 
 
