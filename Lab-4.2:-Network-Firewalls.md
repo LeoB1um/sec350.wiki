@@ -208,6 +208,9 @@ save
 
 <br>
 To set the LAN to MGMT traffic run:
+>[!NOTE]
+> The `action accept`, `state established`, `state related` rules are generally set to firewall `rule 1` since that is best practice. Firewalls may read rules hierarchically, lowest number first. I set them to rule 100 but that shouldn't cause an issue for this lab specifically. 
+
 
 ```bash
 # Allow 1514-1515/tcp from LAN to Wazuh
