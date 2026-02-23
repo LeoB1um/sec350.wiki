@@ -1,5 +1,6 @@
-# Introduction
+# Network Map
 
+# Introduction
 This lab has us setting up port forwarding from `rw01` to `web01` and a Jump box on our DMZ to replace the static routes we currently have setup.
 
 # Removing static routes
@@ -32,6 +33,8 @@ You may also need to restart the system to ensure everything updates correctly (
 
 To set this up on our firewall we need to add the following rule:
 
+http packets forwarded to web01
+
 ```bash
 conf
 set nat destination rule 10 description "HTTP to web01"
@@ -44,10 +47,32 @@ commit
 save
 ```
 
-For this we are going to make a rule on `fw01` that allows us to forward traffic to our firewall to the location we want it too.
+ssh packets forwarded to jump (we setup after this, this is a preemptive firewall rule)
+```bash
+conf
+set nat destination rule 20 description "SSH to jump01"
+set nat destination rule 20 inbound-interface name eth0
+set nat destination rule 20 protocol tcp
+set nat destination rule 20 destination port 22
+set nat destination rule 20 translation address 172.16.50.4
+set nat destination rule 20 translation port 22
+commit
+save
+```
 
+We also need to add a modifier to allow ssh into jump which we haven't configured yet:
+
+```bash
+set firewall ipv4 name WAN_to_DMZ rule 20 action accept
+set firewall ipv4 name WAN_to_DMZ rule 20 description 'allow SSH to jump01'
+set firewall ipv4 name WAN_to_DMZ rule 20 destination address 172.16.50.4
+set firewall ipv4 name WAN_to_DMZ rule 20 destination port 22
+set firewall ipv4 name WAN_to_DMZ rule 20 protocol tcp
+```
 
 # Jump box
+> Ubuntu server
+
 >[!NOTE]
 >💡A Jump Box is a system, normally exposing SSH, RDP or a VPN port to a less secure network.  It is typically located within a DMZ and is used as an initial access point for remote administration.  Once authenticated to the Jump Box, you can leverage its position in the network to pivot to internal systems (so can an attacker).  It is regularly used in industry when someone needs network access.  The Jump Box needs to be resistant to Bruteforce password attacks and be watched like a hawk. Its access to internal networks should be restricted to what it needs and no more. We are going to deploy one of these to the DMZ for our external web admin to use when administering the web server.
 
@@ -87,3 +112,17 @@ network:
         addresses: [10.0.17.2]
       dhcp4: no
 ```
+
+
+# SSH keys
+
+We were tasked with adding an ssh access to `jump01` from `rw01`
+
+To do this we had to do a couple of things. However, all the firewall rules should have been done preemptively.
+
+Because of this all thats left to do is to generate the key and copy it to the system. To do this run:
+
+- `ssh-keygen -t ed25565`
+- `ssh-copy-id <user>@<Ip of system>`
+
+In this case we would be sshing to the eth0 ip address since we have it set to forward specific port access to ips on our DMZ. As such, trying to ssh directly to the system should fail.
