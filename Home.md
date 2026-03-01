@@ -2,7 +2,7 @@ Welcome to the sec350 wiki!
 # Current Network Diagram
 
 
-<img style="width: 100%; height: 100%; object-fit: cover; object-position: center;" alt="network diagram sec350 week 3" src="https://github.com/user-attachments/assets/eddd345d-946f-4c4b-8bf0-f6bcb4cdd8b3" />
+<img width="100%" height="100%" alt="network diagram sec350(4)" src="https://github.com/user-attachments/assets/a1bcd554-107e-4666-9d68-72a17018d715" />
 
 
 
