@@ -1,4 +1,5 @@
 # Network Map
+<img width="100%" height="100%" alt="network diagram sec350(4)" src="https://github.com/user-attachments/assets/a1bcd554-107e-4666-9d68-72a17018d715" />
 
 # Introduction
 This lab has us setting up port forwarding from `rw01` to `web01` and a Jump box on our DMZ to replace the static routes we currently have setup.
@@ -70,6 +71,15 @@ set firewall ipv4 name WAN_to_DMZ rule 20 destination port 22
 set firewall ipv4 name WAN_to_DMZ rule 20 protocol tcp
 ```
 
+We also still want to allow mgmt01 to manage jump01:
+
+```bash 
+set firewall ipv4 name LAN_to_DMZ rule 30 action accept
+set firewall ipv4 name LAN_to_DMZ rule 30 description 'allow mgmt01 to access jump01 thru ssh'
+set firewall ipv4 name LAN_to_DMZ rule 30 source address 172.16.150.10
+set firewall ipv4 name LAN_to_DMZ rule 30 source port 22
+set firewall ipv4 name LAN_to_DMZ rule 30 destination address 172.16.50.4
+
 # Jump box
 > Ubuntu server
 
@@ -125,4 +135,53 @@ Because of this all thats left to do is to generate the key and copy it to the s
 - `ssh-keygen -t ed25565`
 - `ssh-copy-id <user>@<Ip of system>`
 
-In this case we would be sshing to the eth0 ip address since we have it set to forward specific port access to ips on our DMZ. As such, trying to ssh directly to the system should fail.
+In this case we would be sshing to the eth0 ip address since we have it set to forward specific port access to ips on our DMZ. As such, trying to ssh directly to the system should fail. 
+
+
+## mgmt01 -> jump01
+
+
+So for this there are a couple things we need to do.
+
+On jump01
+- Make a new account named `<name>-adm`
+- give the -adm account sudo 
+- remove sudo from the other named account
+
+On mgmt01
+- make an sshkey if there isn't one already
+  - `ssh-keygen -t ed25565`
+- then copy it to jump01 under the new adm account
+  - `ssh-copy-id <user>-adm@<Ip of system>`
+
+at this point we can also secure our system by disabling password sign in and root sign in by disabling it in `/etc/ssh/sshd_conf`
+
+I also edited the local hosts file to make life easier and added an entry for `172.16.50.4`
+
+
+# Wazuh on Jump01
+This is pretty simple to do. 
+
+To install the wazuh agent we need to do a couple of things on jump01. First preliminary investigation:
+
+whats the system: `cat /etc/os-release`
+whats the architecture: `uname -m`
+
+then we also need to temporarily allow our DMZ to access the internet.
+
+start with altering the default actions of both WAN_to_DMZ and DMZ_to_WAN:
+
+```bash 
+set firewall ipv4 name WAN_to_DMZ default-action accept
+set firewall ipv4 name DMZ_to_WAN default-action accept
+```
+
+then follow through with the wazuh instructions. 
+
+Once finished we can revert the changes:
+```bash
+set firewall ipv4 name WAN_to_DMZ default-action drop
+set firewall ipv4 name DMZ_to_WAN default-action drop
+```
+
+Now if security is of key concern we can also just pull the package to mgmt01 and then `scp` it to jump01.
