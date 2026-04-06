@@ -49,6 +49,7 @@ save
 ```
 
 ssh packets forwarded to jump (we setup after this, this is a preemptive firewall rule)
+
 ```bash
 conf
 set nat destination rule 20 description "SSH to jump01"
@@ -79,6 +80,7 @@ set firewall ipv4 name LAN_to_DMZ rule 30 description 'allow mgmt01 to access ju
 set firewall ipv4 name LAN_to_DMZ rule 30 source address 172.16.150.10
 set firewall ipv4 name LAN_to_DMZ rule 30 source port 22
 set firewall ipv4 name LAN_to_DMZ rule 30 destination address 172.16.50.4
+```
 
 # Jump box
 > Ubuntu server
