@@ -149,6 +149,7 @@ then in the 60 seconds you gave yourself do the following on traveler:
 2. Visit another website on a web browser that you didn't nslookup
 3. access your http site. 
 4. Access jump via ssh. 
+5. RDP ready to go
 
 > [!TIP]
 > I would preload all of the text so all you have to do is click through windows and hit enter a bunch of times. If you mess up you can reset with `ipconfig /flushdns` so that you don't have to deal with cached records. 
@@ -168,5 +169,19 @@ For deliverable 4, grep http.log for `travelers` IP address (also known as the r
 For deliverable 5, grep http.log for the IP you used to connect to your webserver, probably the eth0 ip address
 For deliverable 6, grep ssh.log for for `travelers` IP address. 
 
+# Deliverable 7
+Modify your tcpdump command 
+`timeout 10 tcpdump -i eth2 -w /tmp/RDPcapture.pcap port 3389`
 
+Use the RDP tunnel command from [[Lab 09: Adhoc VPN with SSH]]
+
+Make an RDP connection
+
+Copy the file over to Zeek01 once its ready
+- `scp /tmp/RDPcapture.pcap <user>@172.16.50.6:~`
+
+Parse it wth 
+- `/opt/zeek/bin/zeek -C -r ~/capture.pcap policy/tuning/json-logs.zeek`
+
+Honestly just do `cat rdp.log`. I only had two entries for it.
 
