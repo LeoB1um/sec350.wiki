@@ -1,4 +1,8 @@
-First power off mgmt01 and add a 2nd network adapter in proxmox. Assign the new adapter to your `DMZ`. We are also changing the 1st adapter to be on our `MGMT` VLAN.
+# Network Map
+<img width="100%" height="100%" alt="network diagram sec350" src="https://github.com/user-attachments/assets/49f12416-7615-46bb-9dbc-fe4e074154d6" />
+
+# Starting steps
+First power off mgmt01 and add a 2nd network adapter in proxmox. Assign the new adapter to your `DMZ`. We are also changing the 1st original adapter to be on our `MGMT` VLAN.
 
 We are configuring our DMZ IP as: 172.16.50.6/29
 We are configuring our MGMT IP as: 172.16.200.13/28
@@ -31,7 +35,7 @@ network:
 
 We also need to change the hostname to `zeek01-<hostname>` because lab reasons.
 
-Additionally we need to create a temporary rule that allows zeek01 to connect to the internet fully. Basically action accept from source.
+Additionally we need to create a "temporary" rule that allows zeek01 to connect to the internet fully. Basically action accept from source.
 
 ```bash
 set firewall ipv4 name DMZ_to_WAN rule 10 description "allow zeek to access internet"
@@ -39,8 +43,13 @@ set firewall ipv4 name DMZ_to_WAN rule 10 action accept
 set firewall ipv4 name DMZ_to_WAN rule 10 source address 172.16.50.6
 ```
 
-We also need to set a default route otherwise our traffic gets confused with:
+If you set everything up but it still doesn't connect to the internet you may also need to set a default route otherwise the traffic gets confused on where to go. To do this run:
 - `sudo ip route add default via 172.16.50.2 dev ens18`
+
+This section will have succeeded if you have:
+- Two Ethernet ports
+- The ability to ping systems on the DMZ and MGMT vlans
+- The ability to connect to the internet via the DMZ
 
 
 # Installing Zeek
