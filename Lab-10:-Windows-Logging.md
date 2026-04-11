@@ -96,7 +96,7 @@ and finish by starting the program with:
 just like before
 
 
->![INFO]
+> [!INFO]
 > I used google chat to copy paste commands into vms. You can also copy thru RDP.
 
 
