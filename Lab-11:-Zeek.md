@@ -1,5 +1,6 @@
 # Network Map
-<img width="100%" height="100%" alt="network diagram sec350" src="https://github.com/user-attachments/assets/49f12416-7615-46bb-9dbc-fe4e074154d6" />
+<img width="100%" height="100%" alt="network diagram sec350" src="https://github.com/user-attachments/assets/a8bbf564-3963-4124-aaec-469facb027a9" />
+
 
 # Starting steps
 First power off mgmt01 and add a 2nd network adapter in proxmox. Assign the new adapter to your `DMZ`. We are also changing the 1st original adapter to be on our `MGMT` VLAN.
