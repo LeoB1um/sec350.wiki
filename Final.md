@@ -1,3 +1,6 @@
+# Disclaimer
+Most of the final is stuff we've done in earlier labs, whether its how to setup a system or installing a wazuh agent. If you're stuck on something it is most likely in one of my previous labs. For what I have here 
+
 # firewall rule collection
 
 ```bash
